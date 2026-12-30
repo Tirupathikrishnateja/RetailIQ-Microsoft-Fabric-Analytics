@@ -23,16 +23,7 @@ The business objective is to understand revenue growth, profitability, customer 
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    A[Retail CSV] --> B[Fabric Data Pipeline]
-    B --> C[Bronze Lakehouse]
-    C --> D[Dataflow Gen2 / Power Query]
-    D --> E[Silver Lakehouse]
-    E --> F[Gold Warehouse / T-SQL]
-    F --> G[Direct Lake Semantic Model]
-    G --> H[Power BI / Five Report Pages]
-```
+![Microsoft Fabric Architecture](02_Architecture/01_Fabric_Workspace_Lineage.jpg)
 
 | Layer | Implementation |
 |---|---|
@@ -45,14 +36,7 @@ flowchart TD
 
 ## Dimensional model
 
-```mermaid
-flowchart TD
-    C[Dim_Customer] --> F[Fact_Sales]
-    P[Dim_Product] --> F
-    L[Dim_Location] --> F
-    D[Dim_Date] -->|Order date: active| F
-    D -.->|Ship date: inactive| F
-```
+![Star Schema Semantic Model](02_Architecture/02_Star_Schema_Semantic_Model.jpg)
 
 Fact_Sales is at order-line grain, identified by Row_ID. Order_ID is used for distinct order counts. Dimensions use surrogate keys. Date relationships support order-date analysis by default and ship-date analysis through USERELATIONSHIP. The date dimension includes 2018 to accommodate orders shipped after the end of 2017.
 
