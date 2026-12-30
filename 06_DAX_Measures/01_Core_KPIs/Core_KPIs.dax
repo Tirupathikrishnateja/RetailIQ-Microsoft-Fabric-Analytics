@@ -1,0 +1,16 @@
+// Individual measure definitions for documentation; not a single executable DAX query.
+
+Total Sales =
+SUM('Fact_Sales'[Sales])
+
+Total Profit =
+SUM('Fact_Sales'[Profit])
+
+Total Quantity =
+SUM('Fact_Sales'[Quantity])
+
+Total Orders =
+DISTINCTCOUNT('Fact_Sales'[Order_ID])
+
+Total Customers =
+DISTINCTCOUNT('Fact_Sales'[Customer_Key])

@@ -1,0 +1,22 @@
+// Individual measure definitions for documentation; not a single executable DAX query.
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Sales], 0)
+
+Average Order Value =
+DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Discount % =
+AVERAGE('Fact_Sales'[Discount])
+
+Average Revenue per Customer =
+DIVIDE([Total Sales], [Total Customers], 0)
+
+Average Profit per Order =
+DIVIDE([Total Profit], [Total Orders], 0)
+
+Average Quantity per Order =
+DIVIDE([Total Quantity], [Total Orders], 0)
+
+Average Orders per Customer =
+DIVIDE([Total Orders], [Total Customers], 0)

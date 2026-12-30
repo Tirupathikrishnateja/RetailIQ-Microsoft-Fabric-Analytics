@@ -1,0 +1,81 @@
+// Individual measure definitions for documentation; not a single executable DAX query.
+
+Sales Previous Year =
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR('Dim_Date'[Full_Date])
+)
+
+Sales YoY Growth % =
+VAR CurrentSales = [Total Sales]
+VAR PreviousSales = [Sales Previous Year]
+RETURN
+    IF(
+        ISBLANK(CurrentSales) ||
+        ISBLANK(PreviousSales),
+        BLANK(),
+        DIVIDE(
+            CurrentSales - PreviousSales,
+            PreviousSales
+        )
+    )
+
+Profit Previous Year =
+CALCULATE(
+    [Total Profit],
+    SAMEPERIODLASTYEAR('Dim_Date'[Full_Date])
+)
+
+Profit YoY Growth % =
+VAR CurrentProfit = [Total Profit]
+VAR PreviousProfit = [Profit Previous Year]
+RETURN
+    IF(
+        ISBLANK(CurrentProfit) ||
+        ISBLANK(PreviousProfit),
+        BLANK(),
+        DIVIDE(
+            CurrentProfit - PreviousProfit,
+            PreviousProfit
+        )
+    )
+
+Sales Previous Month =
+CALCULATE(
+    [Total Sales],
+    PREVIOUSMONTH('Dim_Date'[Full_Date])
+)
+
+Sales MoM Growth % =
+VAR CurrentSales = [Total Sales]
+VAR PreviousSales = [Sales Previous Month]
+RETURN
+    IF(
+        ISBLANK(CurrentSales) ||
+        ISBLANK(PreviousSales),
+        BLANK(),
+        DIVIDE(
+            CurrentSales - PreviousSales,
+            PreviousSales
+        )
+    )
+
+Profit Previous Month =
+CALCULATE(
+    [Total Profit],
+    PREVIOUSMONTH('Dim_Date'[Full_Date])
+)
+
+Profit MoM Growth % =
+VAR CurrentProfit = [Total Profit]
+VAR PreviousProfit = [Profit Previous Month]
+RETURN
+    IF(
+        ISBLANK(CurrentProfit) ||
+        ISBLANK(PreviousProfit),
+        BLANK(),
+        DIVIDE(
+            CurrentProfit - PreviousProfit,
+            ABS(PreviousProfit)
+        )
+    )

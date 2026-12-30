@@ -1,0 +1,614 @@
+createOrReplace
+
+	table Fact_Sales
+		lineageTag: 0e4212dd-0f26-4f6f-9316-57f95636cfdb
+		sourceLineageTag: [dbo].[Fact_Sales]
+
+		measure 'Total Sales' = SUM('Fact_Sales'[Sales])
+			formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+			lineageTag: e30f0149-d83d-4763-8315-348015fbcb65
+
+			changedProperty = Name
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+		measure 'Total Profit' = SUM('Fact_Sales'[Profit])
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: bfc3e84a-33c6-4ab6-8479-1a8de1d80186
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Total Quantity' = SUM('Fact_Sales'[Quantity])
+			formatString: #,0
+			lineageTag: ad33d516-68e2-4780-a8a8-b1c4eb83631d
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Total Orders' = DISTINCTCOUNT('Fact_Sales'[Order_ID])
+			formatString: #,0
+			lineageTag: 7314f130-4490-4b44-849e-3594980d9b7d
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Sales], 0)
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: e1a82671-50b1-4274-ba57-122fda404805
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Average Order Value' = DIVIDE([Total Sales], [Total Orders], 0)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 3ac6b924-8ec2-44a6-9105-cb9ff498e3db
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Total Customers' = DISTINCTCOUNT('Fact_Sales'[Customer_Key])
+			formatString: #,0
+			lineageTag: bcfabe82-4475-42ac-bb89-a35a10b5961f
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Average Discount %' = AVERAGE('Fact_Sales'[Discount])
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: a807fc69-91bd-496b-8996-90e7e1821331
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Average Revenue per Customer' =
+				
+				DIVIDE([Total Sales], [Total Customers], 0)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 19e54ed4-9d21-4b8a-b5bf-4393194ba073
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Average Profit per Order' =
+				
+				DIVIDE([Total Profit], [Total Orders], 0)
+			formatString: "£"#,0.###############;-"£"#,0.###############;"£"#,0.###############
+			lineageTag: 4f4c6153-37a4-4148-a8e7-192080fc1414
+
+			changedProperty = Name
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+		measure 'Average Quantity per Order' =
+				
+				DIVIDE([Total Quantity], [Total Orders], 0)
+			formatString: #,0.00
+			lineageTag: 8793c4a1-409d-4bf7-8a5c-abf9f725f954
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Average Orders per Customer' =
+				
+				DIVIDE([Total Orders], [Total Customers], 0)
+			formatString: #,0.00
+			lineageTag: ffbde369-ac98-4d8b-b77c-d5da86110d67
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Sales Previous Year' =
+				
+				CALCULATE(
+				    [Total Sales],
+				    SAMEPERIODLASTYEAR('Dim_Date'[Full_Date])
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: f3c5d1d9-9933-4d8f-b1dd-886d93bb174d
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Sales YoY Growth %' =
+				
+				VAR CurrentSales = [Total Sales]
+				VAR PreviousSales = [Sales Previous Year]
+				RETURN
+				    IF(
+				        ISBLANK(CurrentSales) ||
+				        ISBLANK(PreviousSales),
+				        BLANK(),
+				        DIVIDE(
+				            CurrentSales - PreviousSales,
+				            PreviousSales
+				        )
+				    )
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: e3cc5410-abf4-4257-b2d8-a23b4ff1583e
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Profit Previous Year' =
+				
+				CALCULATE(
+				    [Total Profit],
+				    SAMEPERIODLASTYEAR('Dim_Date'[Full_Date])
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: b7262cc1-993b-4505-b086-688fadb99d00
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit YoY Growth %' =
+				
+				VAR CurrentProfit = [Total Profit]
+				VAR PreviousProfit = [Profit Previous Year]
+				RETURN
+				    IF(
+				        ISBLANK(CurrentProfit) ||
+				        ISBLANK(PreviousProfit),
+				        BLANK(),
+				        DIVIDE(
+				            CurrentProfit - PreviousProfit,
+				            PreviousProfit
+				        )
+				    )
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 91a43727-5f86-45e9-a543-88cd56ff2570
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Sales YTD' =
+				
+				TOTALYTD(
+				    [Total Sales],
+				    'Dim_Date'[Full_Date]
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 469c8bb6-61cc-4d49-a5c7-67864d882167
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit YTD' =
+				
+				TOTALYTD(
+				    [Total Profit],
+				    'Dim_Date'[Full_Date]
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 4eebee08-90f9-4553-b75d-0d211d8cad1e
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Sales MTD' =
+				
+				TOTALMTD(
+				    [Total Sales],
+				    'Dim_Date'[Full_Date]
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: ebf1532f-ed7a-43cc-a9cb-c25fd96421f8
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit MTD' =
+				
+				TOTALMTD(
+				    [Total Profit],
+				    'Dim_Date'[Full_Date]
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 00f752d8-f7c2-4ead-8ada-5dfd7df580cc
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Sales QTD' =
+				
+				TOTALQTD(
+				    [Total Sales],
+				    'Dim_Date'[Full_Date]
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 499db7d6-794a-4bc1-a71c-407d1825e492
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit QTD' =
+				
+				TOTALQTD(
+				    [Total Profit],
+				    'Dim_Date'[Full_Date]
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 3227db79-e203-470f-a7cb-cdcf4875ed85
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Sales Previous Month' =
+				
+				CALCULATE(
+				    [Total Sales],
+				    PREVIOUSMONTH('Dim_Date'[Full_Date])
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: 47a2a229-3619-4317-9bee-442ac1da5d21
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Sales MoM Growth %' =
+				
+				VAR CurrentSales = [Total Sales]
+				VAR PreviousSales = [Sales Previous Month]
+				RETURN
+				    IF(
+				        ISBLANK(CurrentSales) ||
+				        ISBLANK(PreviousSales),
+				        BLANK(),
+				        DIVIDE(
+				            CurrentSales - PreviousSales,
+				            PreviousSales
+				        )
+				    )
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 4a0ad0eb-0d68-4347-a1b5-4099c2e62f98
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Profit Previous Month' =
+				
+				CALCULATE(
+				    [Total Profit],
+				    PREVIOUSMONTH('Dim_Date'[Full_Date])
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: bbf268cb-168d-4dc6-b29c-af673657f236
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit MoM Growth %' =
+				
+				VAR CurrentProfit = [Total Profit]
+				VAR PreviousProfit = [Profit Previous Month]
+				RETURN
+				    IF(
+				        ISBLANK(CurrentProfit) ||
+				        ISBLANK(PreviousProfit),
+				        BLANK(),
+				        DIVIDE(
+				            CurrentProfit - PreviousProfit,
+				            ABS(PreviousProfit)
+				        )
+				    )
+			formatString: 0.00%;-0.00%;0.00%
+			lineageTag: 929b0d4c-1d19-4303-bc17-ef65d53cfaa1
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Sales by Ship Date' =
+				
+				CALCULATE(
+				    [Total Sales],
+				    USERELATIONSHIP(
+				        'Fact_Sales'[Ship_Date_Key],
+				        'Dim_Date'[Date_Key]
+				    )
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: a796e875-9a3e-4eae-9f74-e31e1ab07640
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Profit by Ship Date' =
+				
+				CALCULATE(
+				    [Total Profit],
+				    USERELATIONSHIP(
+				        'Fact_Sales'[Ship_Date_Key],
+				        'Dim_Date'[Date_Key]
+				    )
+				)
+			formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+			lineageTag: fc2f9b6b-5b6e-488b-8b00-4e5e0915eb3a
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		measure 'Total Orders by Ship Date' =
+				
+				CALCULATE(
+				    [Total Orders],
+				    USERELATIONSHIP(
+				        'Fact_Sales'[Ship_Date_Key],
+				        'Dim_Date'[Date_Key]
+				    )
+				)
+			formatString: #,0
+			lineageTag: 7a36941d-170b-42ae-a6f2-43127eca4eaf
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Total Quantity by Ship Date' =
+				
+				CALCULATE(
+				    [Total Quantity],
+				    USERELATIONSHIP(
+				        'Fact_Sales'[Ship_Date_Key],
+				        'Dim_Date'[Date_Key]
+				    )
+				)
+			formatString: #,0
+			lineageTag: 1552e133-10ed-4ba5-9be0-85d833cfabd6
+
+			changedProperty = Name
+
+			changedProperty = FormatString
+
+		measure 'Average Shipping Days' =
+				
+				AVERAGEX(
+				    FILTER(
+				        Fact_Sales,
+				        NOT ISBLANK(Fact_Sales[Order_Date_Key]) &&
+				        NOT ISBLANK(Fact_Sales[Ship_Date_Key])
+				    ),
+				    VAR OrderKey = Fact_Sales[Order_Date_Key]
+				    VAR ShipKey = Fact_Sales[Ship_Date_Key]
+				    VAR OrderDate =
+				        DATE(
+				            INT(OrderKey / 10000),
+				            INT(MOD(OrderKey, 10000) / 100),
+				            MOD(OrderKey, 100)
+				        )
+				    VAR ShipDate =
+				        DATE(
+				            INT(ShipKey / 10000),
+				            INT(MOD(ShipKey, 10000) / 100),
+				            MOD(ShipKey, 100)
+				        )
+				    RETURN
+				        DATEDIFF(OrderDate, ShipDate, DAY)
+				)
+			lineageTag: 95398ffc-b88d-44b9-8f12-1e86f75e7d09
+
+			changedProperty = Name
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		column Row_ID
+			dataType: int64
+			isHidden
+			formatString: 0
+			sourceProviderType: bigint
+			lineageTag: 5d01b6a0-5ef6-4982-9601-7ec311d814e1
+			sourceLineageTag: Row_ID
+			summarizeBy: count
+			sourceColumn: Row_ID
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column Order_ID
+			dataType: string
+			sourceProviderType: varchar(-1)
+			lineageTag: 60810970-3ed4-44f0-9486-86ff47ebec4f
+			sourceLineageTag: Order_ID
+			summarizeBy: none
+			sourceColumn: Order_ID
+
+			annotation SummarizationSetBy = Automatic
+
+		column Customer_Key
+			dataType: int64
+			isHidden
+			formatString: 0
+			sourceProviderType: int
+			lineageTag: 04d0baa6-fe07-4460-a99c-a6d4d4cb4594
+			sourceLineageTag: Customer_Key
+			summarizeBy: none
+			sourceColumn: Customer_Key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column Product_Key
+			dataType: int64
+			isHidden
+			formatString: 0
+			sourceProviderType: int
+			lineageTag: 49ff8904-fe9c-4191-8abf-7d01b9667c6c
+			sourceLineageTag: Product_Key
+			summarizeBy: none
+			sourceColumn: Product_Key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column Location_Key
+			dataType: int64
+			isHidden
+			formatString: 0
+			sourceProviderType: int
+			lineageTag: cf3b2f2d-ea56-4422-b660-fd55c48e779a
+			sourceLineageTag: Location_Key
+			summarizeBy: none
+			sourceColumn: Location_Key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column Order_Date_Key
+			dataType: int64
+			isHidden
+			formatString: 0
+			sourceProviderType: int
+			lineageTag: edf82474-142f-406f-9d2a-62d05173b136
+			sourceLineageTag: Order_Date_Key
+			summarizeBy: none
+			sourceColumn: Order_Date_Key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column Ship_Date_Key
+			dataType: int64
+			isHidden
+			formatString: 0
+			sourceProviderType: int
+			lineageTag: daca6fd1-1f6a-49bc-b57a-7b0df6069a6f
+			sourceLineageTag: Ship_Date_Key
+			summarizeBy: count
+			sourceColumn: Ship_Date_Key
+
+			changedProperty = IsHidden
+
+			annotation SummarizationSetBy = Automatic
+
+		column Ship_Mode
+			dataType: string
+			sourceProviderType: varchar(-1)
+			lineageTag: c2241db8-c2be-4116-8c97-590b9c1da1a8
+			sourceLineageTag: Ship_Mode
+			summarizeBy: none
+			sourceColumn: Ship_Mode
+
+			annotation SummarizationSetBy = Automatic
+
+		column Sales
+			dataType: decimal
+			formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+			sourceProviderType: decimal(18, 4)
+			lineageTag: 1046345a-aa67-4234-b9e9-8a0cb06c9c1e
+			sourceLineageTag: Sales
+			summarizeBy: sum
+			sourceColumn: Sales
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		column Quantity
+			dataType: int64
+			formatString: 0
+			sourceProviderType: int
+			lineageTag: 96cb3169-2287-4705-a133-78498d85df50
+			sourceLineageTag: Quantity
+			summarizeBy: sum
+			sourceColumn: Quantity
+
+			annotation SummarizationSetBy = Automatic
+
+		column Discount
+			dataType: decimal
+			formatString: #,0.00%;-#,0.00%;#,0.00%
+			sourceProviderType: decimal(10, 4)
+			lineageTag: b49e290b-23d4-4c8f-a50e-3f01fa2a2d91
+			sourceLineageTag: Discount
+			summarizeBy: none
+			sourceColumn: Discount
+
+			changedProperty = SummarizeBy
+
+			changedProperty = FormatString
+
+			annotation SummarizationSetBy = User
+
+		column Profit
+			dataType: decimal
+			formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+			sourceProviderType: decimal(18, 4)
+			lineageTag: 980a4845-c7e0-4a2f-940b-b35e3c8680df
+			sourceLineageTag: Profit
+			summarizeBy: sum
+			sourceColumn: Profit
+
+			annotation SummarizationSetBy = Automatic
+
+			annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+		partition Fact_Sales = entity
+			mode: directLake
+			source
+				entityName: Fact_Sales
+				schemaName: dbo
+				expressionSource: DatabaseQuery
+
+		annotation PBI_ResultType = Table
+

@@ -63,27 +63,27 @@ The executive page displays all order years; the other previews focus on 2017. T
 ### 1. Executive Command Center
 Overall sales, profit, orders, margin, annual trends, categories and regions.
 
-![Executive Command Center](07_PowerBI_Dashboard/01_Dashboard_Screenshots/01_Executive_Command_Center.png)
+![Executive Command Center](07_PowerBI_Dashboard/01_Dashboard_Screenshots/01_Executive_Command_Center.jpg)
 
 ### 2. Sales & Growth Intelligence
 Monthly and quarterly trends, month-over-month and year-over-year growth.
 
-![Sales and Growth](07_PowerBI_Dashboard/01_Dashboard_Screenshots/02_Sales_Growth_Intelligence.png)
+![Sales and Growth](07_PowerBI_Dashboard/01_Dashboard_Screenshots/02_Sales_Growth_Intelligence.jpg)
 
 ### 3. Product & Profitability
 Category performance, subcategory profitability, top products and discount versus profit.
 
-![Product and Profitability](07_PowerBI_Dashboard/01_Dashboard_Screenshots/03_Product_Profitability.png)
+![Product and Profitability](07_PowerBI_Dashboard/01_Dashboard_Screenshots/03_Product_Profitability.jpg)
 
 ### 4. Customer & Market Intelligence
 Customer counts, average order value, revenue per customer, segments and regions.
 
-![Customer and Market](07_PowerBI_Dashboard/01_Dashboard_Screenshots/04_Customer_Market_Intelligence.png)
+![Customer and Market](07_PowerBI_Dashboard/01_Dashboard_Screenshots/04_Customer_Market_Intelligence.jpg)
 
 ### 5. Order & Logistics Intelligence
 Order volume, quantity, shipping modes and average order-to-ship duration.
 
-![Order and Logistics](07_PowerBI_Dashboard/01_Dashboard_Screenshots/05_Order_Logistics_Intelligence.png)
+![Order and Logistics](07_PowerBI_Dashboard/01_Dashboard_Screenshots/05_Order_Logistics_Intelligence.jpg)
 
 ## Business findings and recommendations
 
@@ -107,16 +107,23 @@ These are descriptive findings and proposed actions, not causal conclusions or r
 
 ## Repository documentation
 
+- [Dataset overview](01_Dataset/README.md) — source structure and availability.
+- [Architecture screenshots](02_Architecture/) — workspace lineage and semantic model.
+- [Pipeline screenshots](03_Data_Pipeline/) — ingestion and execution evidence.
+- [Transformation screenshots](04_Data_Transformation/) — Power Query and refresh evidence.
+
+Selected screenshots have privacy masks over raw data, customer labels or account details; underlying metrics have not been recalculated.
+
 - [SQL scripts](05_SQL_Scripts/) — warehouse creation, transformation, validation and reconciliation.
 - [DAX measures](06_DAX_Measures/) — core KPIs, time intelligence, growth, customer profitability and logistics.
 - [Dashboard documentation](07_PowerBI_Dashboard/) — report previews and supporting material.
-- [Business insights](08_Business_Insights/) — executive summary, findings and recommendations.
+- [Business insights](08_Documentation/) — executive summary, findings and recommendations.
 
 ## Reproduction and limitations
 
 A Fabric-enabled workspace is required to reproduce the live solution. Create the Bronze and Silver lakehouses, ingest the permitted source CSV, configure Dataflow Gen2, create the Gold warehouse and execute the relevant SQL setup scripts in dependency order. Configure the semantic model and measures, then build or reconnect the report. Review validation scripts separately before running refresh or destructive statements.
 
-The exported PBIX uses a live connection rather than embedding the dataset. It is not a standalone offline report. Workspace-specific connection details should remain private. Dataset redistribution depends on the original source terms; this project does not claim ownership of the source data. Screenshots and documentation provide a reviewable alternative to live workspace access.
+The exported PBIX uses a live connection rather than embedding the dataset and is not included in this public package. It is not a standalone offline report. Workspace-specific connection details should remain private. Dataset redistribution depends on the original source terms; this project does not claim ownership of the source data. Screenshots and documentation provide a reviewable alternative to live workspace access.
 
 ## Author
 

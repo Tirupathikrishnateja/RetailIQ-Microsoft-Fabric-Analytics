@@ -1,0 +1,62 @@
+// Individual measure definitions for documentation; not a single executable DAX query.
+
+Sales by Ship Date =
+CALCULATE(
+    [Total Sales],
+    USERELATIONSHIP(
+        'Fact_Sales'[Ship_Date_Key],
+        'Dim_Date'[Date_Key]
+    )
+)
+
+Profit by Ship Date =
+CALCULATE(
+    [Total Profit],
+    USERELATIONSHIP(
+        'Fact_Sales'[Ship_Date_Key],
+        'Dim_Date'[Date_Key]
+    )
+)
+
+Total Orders by Ship Date =
+CALCULATE(
+    [Total Orders],
+    USERELATIONSHIP(
+        'Fact_Sales'[Ship_Date_Key],
+        'Dim_Date'[Date_Key]
+    )
+)
+
+Total Quantity by Ship Date =
+CALCULATE(
+    [Total Quantity],
+    USERELATIONSHIP(
+        'Fact_Sales'[Ship_Date_Key],
+        'Dim_Date'[Date_Key]
+    )
+)
+
+Average Shipping Days =
+AVERAGEX(
+    FILTER(
+        Fact_Sales,
+        NOT ISBLANK(Fact_Sales[Order_Date_Key]) &&
+        NOT ISBLANK(Fact_Sales[Ship_Date_Key])
+    ),
+    VAR OrderKey = Fact_Sales[Order_Date_Key]
+    VAR ShipKey = Fact_Sales[Ship_Date_Key]
+    VAR OrderDate =
+        DATE(
+            INT(OrderKey / 10000),
+            INT(MOD(OrderKey, 10000) / 100),
+            MOD(OrderKey, 100)
+        )
+    VAR ShipDate =
+        DATE(
+            INT(ShipKey / 10000),
+            INT(MOD(ShipKey, 10000) / 100),
+            MOD(ShipKey, 100)
+        )
+    RETURN
+        DATEDIFF(OrderDate, ShipDate, DAY)
+)

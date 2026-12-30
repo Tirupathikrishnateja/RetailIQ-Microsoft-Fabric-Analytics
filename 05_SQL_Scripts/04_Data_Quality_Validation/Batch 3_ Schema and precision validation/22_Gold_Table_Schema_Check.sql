@@ -1,0 +1,22 @@
+SELECT
+    TABLE_NAME,
+    ORDINAL_POSITION,
+    COLUMN_NAME,
+    DATA_TYPE,
+    CHARACTER_MAXIMUM_LENGTH,
+    NUMERIC_PRECISION,
+    NUMERIC_SCALE,
+    IS_NULLABLE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_SCHEMA = 'dbo'
+AND TABLE_NAME IN
+(
+    'Dim_Customer',
+    'Dim_Product',
+    'Dim_Location',
+    'Dim_Date',
+    'Fact_Sales'
+)
+ORDER BY
+    TABLE_NAME,
+    ORDINAL_POSITION;

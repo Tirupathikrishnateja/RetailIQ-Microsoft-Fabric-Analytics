@@ -1,0 +1,37 @@
+// Individual measure definitions for documentation; not a single executable DAX query.
+
+Sales YTD =
+TOTALYTD(
+    [Total Sales],
+    'Dim_Date'[Full_Date]
+)
+
+Profit YTD =
+TOTALYTD(
+    [Total Profit],
+    'Dim_Date'[Full_Date]
+)
+
+Sales MTD =
+TOTALMTD(
+    [Total Sales],
+    'Dim_Date'[Full_Date]
+)
+
+Profit MTD =
+TOTALMTD(
+    [Total Profit],
+    'Dim_Date'[Full_Date]
+)
+
+Sales QTD =
+TOTALQTD(
+    [Total Sales],
+    'Dim_Date'[Full_Date]
+)
+
+Profit QTD =
+TOTALQTD(
+    [Total Profit],
+    'Dim_Date'[Full_Date]
+)
